@@ -1,6 +1,10 @@
-# 分声 · Orchestra Desk
+# Orchestra Desk · AI 音乐分轨与乐器分离
 
-在本机把一首交响乐或电影配乐拆成同步的 WAV 音轨。可以只取钢琴、弦乐或合成器，也可以把各声部拖入音频工作站重新混音。程序使用 CPU，模型准备完成后可离线运行。
+**分声** 是一款中文桌面工具，适合拆分交响乐、电影配乐和电子音乐。拖入一首混音，可以单独提取钢琴、弦乐或合成器，也可以一次导出 18 条同步 WAV 音轨。模型准备好后即可用 CPU 离线处理，音频保留在本机。
+
+**Orchestra Desk is an offline AI music stem splitter for orchestral music and film scores.** Isolate piano, strings, brass, woodwinds, synths, drums and vocals, or export 18 synchronized WAV tracks. The desktop app has a Chinese interface. A command-line interface is also available.
+
+[第一次分轨](#第一次分轨) · [减少串音](#怎么减少串音) · [源码安装](#从源码运行) · [English quick start](#english-quick-start)
 
 ![分声 3.1 的中文桌面界面，示例选择 18 轨模式并处理 6 秒](docs/desktop.png)
 
@@ -71,6 +75,19 @@ $py = ".\.venv\Scripts\python.exe"
 ~~~
 
 可用 --ensemble 开启左右声道交叉复核，--no-second 关闭剩余信号复查。--mode expand 导出增强合成器和伴奏，--mode piano 提取钢琴。更多选项见 --help。verify.py 只检查同步和相加误差，分离纯度需要单独测试。
+
+## English quick start
+
+Use 64-bit Python 3.12 and FFmpeg. The [setup commands](#从源码运行) install dependencies and prepare the ONNX models. On Linux, use `.venv/bin/python` in place of the PowerShell interpreter variable. This repository does not include model weights or Windows binaries.
+
+Try a 15-second excerpt before processing a full track. Choose a new output directory for each run.
+
+~~~bash
+python runtime/modern.py "music.wav" "preview" --mode deep --start 90 --seconds 15
+python runtime/verify.py "music.wav" "preview"
+~~~
+
+Run these commands in the activated virtual environment. Use `deep` for 18 tracks, `score` for six, `piano` for piano and accompaniment, or `expand` for synths and accompaniment. Omit both time options for a full song. The verifier checks timing and reconstruction. Listen for bleed between instruments, especially with heavy reverb or layered synths.
 
 ## 测试与打包
 
